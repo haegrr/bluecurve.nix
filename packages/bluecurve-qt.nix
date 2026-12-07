@@ -19,13 +19,13 @@ let
 in
 stdenv.mkDerivation {
   pname = "bluecurve-qt${toString qtVersion}";
-  version = "0-unstable-2026-10-15";
+  version = "0-unstable-2026-12-06";
 
   src = fetchFromGitHub {
     owner = "neeeeow";
     repo = "Bluecurve-Qt";
-    rev = "e9b3801c200979c9bc9e813178e9ef983a48e037";
-    hash = "sha256-PlT8p8/XMJpTrDoTcPf/htD1+dCNRic62WllwRaN02Q=";
+    rev = "39e8ba6a5f21a7ada7ea210f4eae145061f7550c";
+    hash = "sha256-o2GP2xwmpnnCCpZYOwjszvYZrkEsUSxHiRTodDwXaq0=";
   };
 
   nativeBuildInputs = [
