@@ -10,13 +10,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "bluecurve";
-  version = "3.1.0";
+  version = "3.1.1";
 
   src = fetchFromGitHub {
     owner = "neeeeow";
     repo = "Bluecurve";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-paOIvENENdUyYgB3SoOjJ2Co1vxEbxbljaLojkOjRh8=";
+    hash = "sha256-14VOvv4RRYOp0KeA6UxSEt6fMk3AN7OpGSNbKtxUt5A=";
   };
 
   patches = [
