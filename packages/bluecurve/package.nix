@@ -28,7 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     (python3.withPackages (
       pkgs: with pkgs; [
-        lxml
+        numpy
+        pillow
+        pycairo
       ]
     ))
   ];
