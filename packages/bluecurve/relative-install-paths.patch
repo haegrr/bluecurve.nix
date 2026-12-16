@@ -1,5 +1,5 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 129fe71..5ac10ef 100644
+index 8f15eb7..b3ac29f 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -12,7 +12,6 @@ pkg_check_modules(GTK3 gtk+-3.0)
@@ -26,17 +26,8 @@ index 129fe71..5ac10ef 100644
 +  install(TARGETS bluecurve LIBRARY DESTINATION lib/gtk-2.0/${GTK2_BINARY_VERSION}/engines)
  endif()
  
- # Set up icon symlinks
-@@ -65,7 +63,7 @@ set(ICON_DIRS
-   ${BUILD_ICONS_DIR}/LBluecurve-inverse
- )
- foreach(ICON ${ICON_DIRS})
--  install(DIRECTORY ${ICON} DESTINATION ${GTK3_PREFIX}/share/icons)
-+  install(DIRECTORY ${ICON} DESTINATION share/icons)
- endforeach()
- 
- # Install GTK 2/3/4 theme files
-@@ -82,7 +80,7 @@ set(THEME_DIRS
+ # Build & install icons via icons/CMakeLists.txt -> ${CMAKE_BINARY_DIR}/icons/Bluecurve
+@@ -59,7 +57,7 @@ set(THEME_DIRS
    themes/Bluecurve-Tangerine
  )
  foreach(THEME ${THEME_DIRS})
@@ -44,4 +35,14 @@ index 129fe71..5ac10ef 100644
 +  install(DIRECTORY ${THEME} DESTINATION share/themes)
  endforeach()
  
+ # Install icons
+diff --git a/icons/CMakeLists.txt b/icons/CMakeLists.txt
+index f8de072..1267385 100644
+--- a/icons/CMakeLists.txt
++++ b/icons/CMakeLists.txt
+@@ -49,4 +49,4 @@ add_custom_command(
  
+ add_custom_target(bluecurve_icons ALL DEPENDS "${BLUECURVE_ICON_CACHE}")
+ 
+-install(DIRECTORY "${BLUECURVE_ICON_DIR}" DESTINATION "${GTK3_PREFIX}/share/icons")
++install(DIRECTORY "${BLUECURVE_ICON_DIR}" DESTINATION share/icons)
