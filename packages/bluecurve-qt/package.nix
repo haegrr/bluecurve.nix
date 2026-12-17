@@ -43,6 +43,11 @@ stdenv.mkDerivation {
     "-DBUILD_QT${toString qtVersion}=ON"
   ];
 
+  # Bluecurve's palette as a qt5ct/qt6ct color scheme.
+  postInstall = ''
+    install -Dm644 ${./Bluecurve.conf} "$out/share/qt${toString qtVersion}ct/colors/Bluecurve.conf"
+  '';
+
   dontWrapQtApps = true;
 
   meta = {
